@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudShield Panel</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <main class="app">
+    <section id="loginView" class="card login-card">
+      <h1>CloudShield Nexus</h1>
+      <p>Painel de Anticheat</p>
+      <form id="loginForm">
+        <input id="username" placeholder="Usuário" value="admin" required />
+        <input id="password" type="password" placeholder="Senha" value="admin123" required />
+        <button type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <section id="panelView" class="hidden">
+      <header class="topbar card">
+        <h2>Dashboard</h2>
+        <div class="stats">
+          <span>Online: <strong id="onlineCount">0</strong></span>
+          <button id="logoutBtn">Sair</button>
+        </div>
+      </header>
+
+      <div class="grid">
+        <article class="card map-card">
+          <h3>Mapa 2D GTA</h3>
+          <canvas id="mapCanvas" width="1024" height="1024"></canvas>
+        </article>
+
+        <article class="card side-card">
+          <h3>Players</h3>
+          <ul id="playersList"></ul>
+        </article>
+
+        <article class="card side-card">
+          <h3>Detecções</h3>
+          <ul id="detectionsList"></ul>
+        </article>
+
+        <article class="card side-card">
+          <h3>Replay</h3>
+          <button id="replayBtn">Reproduzir Selecionado</button>
+          <ul id="replayLog"></ul>
+        </article>
+
+        <article class="card side-card">
+          <h3>Denúncias</h3>
+          <form id="reportForm">
+            <input id="reportPlayerId" type="number" placeholder="ID do player" required />
+            <input id="reportTitle" placeholder="Título" required />
+            <textarea id="reportDescription" placeholder="Descrição" required></textarea>
+            <button type="submit">Enviar denúncia</button>
+          </form>
+          <ul id="reportsList"></ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.socket.io/4.8.0/socket.io.min.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
